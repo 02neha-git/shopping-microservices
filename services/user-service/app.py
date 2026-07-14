@@ -1,24 +1,12 @@
-from flask import Flask, jsonify
+from app import create_app
 
-# Create the Flask application
-app = Flask(__name__)
+app = create_app()
 
-# Home route
-@app.route("/")
-def home():
-    return jsonify({
-        "message": "Welcome to the Shopping Microservices Project!",
-        "service": "User Service"
-    })
 
-# Health check route
-@app.route("/health")
-def health():
-    return jsonify({
-        "status": "UP",
-        "service": "User Service"
-    })
-
-# Run the application
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+
+    app.run(
+        host="0.0.0.0",
+        port=5000,
+        debug=True
+    )
